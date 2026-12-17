@@ -1,4 +1,5 @@
 import { groups } from "@/lib/categories";
+import FormTimer from "@/components/FormTimer";
 
 // Plain HTML form that posts to /api/lead (GHL webhook). No JavaScript needed.
 export default function LeadForm({
@@ -17,6 +18,7 @@ export default function LeadForm({
       {listingSlug && <input type="hidden" name="listing" value={listingSlug} />}
       {listingName && <input type="hidden" name="listing_name" value={listingName} />}
       <label className="hp" aria-hidden="true">Leave blank<input name="company_website" tabIndex={-1} autoComplete="off" /></label>
+      <FormTimer />
       {!listingSlug && (
         <label>What do you need?
           <select name="category" defaultValue={categorySlug ?? ""} required>

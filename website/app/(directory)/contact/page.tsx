@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site.config";
+import FormTimer from "@/components/FormTimer";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,6 +20,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         <form className="sl-form" method="post" action="/api/lead">
           <input type="hidden" name="type" value="contact" />
           <label className="hp" aria-hidden="true">Leave blank<input name="company_website" tabIndex={-1} autoComplete="off" /></label>
+      <FormTimer />
           <label>Topic
             <select name="topic" defaultValue={["premium", "ads", "general"].includes(topic) ? topic : "general"}>
               <option value="general">General question</option>

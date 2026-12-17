@@ -1,10 +1,12 @@
 // Monthly newsletter for local business owners. Plain HTML form that posts to
 // /api/lead (GHL webhook) with type=newsletter. No JavaScript needed.
+import FormTimer from "@/components/FormTimer";
 export default function NewsletterSignup({ variant = "panel" }: { variant?: "panel" | "footer" }) {
   return (
     <form className={`sl-form sl-news sl-news-${variant}`} method="post" action="/api/lead">
       <input type="hidden" name="type" value="newsletter" />
       <label className="hp" aria-hidden="true">Leave blank<input name="company_website" tabIndex={-1} autoComplete="off" /></label>
+      <FormTimer />
       <div className="sl-form-row">
         <label>Email
           <input name="email" type="email" autoComplete="email" required />

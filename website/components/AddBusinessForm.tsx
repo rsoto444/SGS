@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { groups } from "@/lib/categories";
 import { site } from "@/lib/site.config";
+import FormTimer from "@/components/FormTimer";
 
 type Suggestion = { placeId: string; name: string; detail: string };
 type Fields = { name: string; address: string; phone: string; website: string; hours: string; category: string; placeId: string };
@@ -52,6 +53,7 @@ export default function AddBusinessForm() {
       <input type="hidden" name="type" value="new-listing" />
       <input type="hidden" name="place_id" value={f.placeId} />
       <label className="hp" aria-hidden="true">Leave blank<input name="company_website" tabIndex={-1} autoComplete="off" /></label>
+      <FormTimer />
 
       {status !== "off" && (
         <div className="sl-lookup">
