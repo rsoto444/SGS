@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site.config";
 import { checkSpam, RecentTracker, tooFast, type LeadFields } from "@/lib/spam";
+import { emailBlockedSubmission } from "@/lib/spam-alert";
 
 // Spam never reaches GoHighLevel. A dropped submission still gets the normal
 // thank-you page, so the sender learns nothing, and is written to the log
@@ -14,6 +15,7 @@ const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 async function logDrop(reason: string, type: string, f: LeadFields, ip: string, page: string) {
   const entry = { dropped: reason, type, ...f, message: (f.message ?? "").slice(0, 600), page, ip, at: new Date().toISOString() };
   console.warn("[lead-dropped]", JSON.stringify(entry));
+  await emailBlockedSubmission("shoplocalprovo.com", reason, entry);
   const hook = process.env.SPAM_LOG_WEBHOOK_URL;
   if (!hook) return;
   try {
