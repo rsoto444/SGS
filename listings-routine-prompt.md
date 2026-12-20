@@ -25,7 +25,7 @@ SOURCES OF NEW REQUESTS
 3. Contacts tagged "listing-info-requested" where the owner has replied since the request (check the GHL conversation and Gmail). Re-check them as in step 1 below.
 The submission note on the contact ("Website submission. Type: new-listing ...") and the contact's "Referral Category" field (it holds the category slug) are the best data. The note now holds the owner-confirmed business name, address, phone, website, hours, description, submitter role, plan interest and Google Place ID. If a detail is missing, use what you can find and ask the owner for the rest.
 SKIP and report to Rich (never email) any contact tagged fb-outreach, li-outreach, ig-outreach or "status - contact now": those belong to Rich's setters.
-If a single run finds more than 5 new requests, stop after reporting them: it may be spam.
+If a single run finds more than 8 new requests, stop after reporting them: it may be spam.
 
 STEP 1 - CHECK EACH REQUEST
 Decide GO, NEEDS INFO or HOLD. Give a confidence label (high, medium, low) and a one-line reason for each.
