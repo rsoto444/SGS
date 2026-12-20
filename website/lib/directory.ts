@@ -10,6 +10,8 @@ export type Listing = {
   tier: "free" | "premium";
   // Set to true ONLY after the owner has confirmed this person is in the Provo Community group.
   communityMember?: boolean;
+  // Set to true ONLY where the owner said yes to receiving customer requests. Off (absent) hides the call-back form.
+  acceptsRequests?: boolean;
   description?: string;
   phone?: string;
   email?: string;

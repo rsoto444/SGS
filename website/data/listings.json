@@ -15,7 +15,8 @@
       "party-rentals"
     ],
     "tier": "free",
-    "website": "https://www.golftogoevents.com"
+    "website": "https://www.golftogoevents.com",
+    "acceptsRequests": true
   },
   {
     "slug": "katinov-photography-and-videography",

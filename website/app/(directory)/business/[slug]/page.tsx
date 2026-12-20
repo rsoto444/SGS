@@ -32,6 +32,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.name)}&query_place_id=${l.placeId}`
     : l.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name} ${l.address}`)}` : null;
 
+  const hasContact = Boolean(l.phone || l.website || mapsUrl || l.email || l.address);
+
   return (
     <div className="sl-wrap">
       <JsonLd
@@ -80,20 +82,26 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             Is this your business? <Link href="/add-business">Claim and update this listing</Link>. Details come from the business owner and may change, so confirm hours before you visit.
           </p>
         </div>
-        <aside className="sl-aside">
-          <div className="sl-panel" style={{ display: "grid", gap: 12 }}>
-            <h2 style={{ fontSize: 20 }}>Contact</h2>
-            {l.phone && <a className="sl-btn sl-btn-primary" href={`tel:${l.phone.replace(/[^+\d]/g, "")}`}><Phone size={16} />{l.phone}</a>}
-            {l.website && <a className="sl-btn sl-btn-ghost" href={l.website} target="_blank" rel="noopener nofollow">Visit website <Globe size={16} /></a>}
-            {mapsUrl && <a className="sl-btn sl-btn-ghost" href={mapsUrl} target="_blank" rel="noopener">Get directions <MapPin size={16} /></a>}
-            {l.email && <a href={`mailto:${l.email}`} style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><Mail size={16} />{l.email}</a>}
-            {l.address && <span className="sl-meta">{l.address}</span>}
-          </div>
-          <div className="sl-panel">
-            <h2 style={{ fontSize: 20, marginBottom: 12 }}>Request a call back</h2>
-            <LeadForm type="business-inquiry" listingSlug={l.slug} listingName={l.name} button="Send request" />
-          </div>
-        </aside>
+        {(hasContact || l.acceptsRequests) && (
+          <aside className="sl-aside">
+            {hasContact && (
+              <div className="sl-panel" style={{ display: "grid", gap: 12 }}>
+                <h2 style={{ fontSize: 20 }}>Contact</h2>
+                {l.phone && <a className="sl-btn sl-btn-primary" href={`tel:${l.phone.replace(/[^+\d]/g, "")}`}><Phone size={16} />{l.phone}</a>}
+                {l.website && <a className="sl-btn sl-btn-ghost" href={l.website} target="_blank" rel="noopener nofollow">Visit website <Globe size={16} /></a>}
+                {mapsUrl && <a className="sl-btn sl-btn-ghost" href={mapsUrl} target="_blank" rel="noopener">Get directions <MapPin size={16} /></a>}
+                {l.email && <a href={`mailto:${l.email}`} style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><Mail size={16} />{l.email}</a>}
+                {l.address && <span className="sl-meta">{l.address}</span>}
+              </div>
+            )}
+            {l.acceptsRequests && (
+              <div className="sl-panel">
+                <h2 style={{ fontSize: 20, marginBottom: 12 }}>Request a call back</h2>
+                <LeadForm type="business-inquiry" listingSlug={l.slug} listingName={l.name} button="Send request" />
+              </div>
+            )}
+          </aside>
+        )}
       </div>
     </div>
   );
