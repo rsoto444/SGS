@@ -6,6 +6,7 @@
       "it-services"
     ],
     "tier": "free",
+    "city": "Lehi",
     "website": "https://www.utlyze.com"
   },
   {
@@ -15,6 +16,7 @@
       "party-rentals"
     ],
     "tier": "free",
+    "city": "Provo",
     "website": "https://www.golftogoevents.com",
     "acceptsRequests": true
   },
@@ -25,6 +27,7 @@
       "photographers"
     ],
     "tier": "free",
+    "city": "Provo",
     "communityMember": true
   },
   {
@@ -34,6 +37,7 @@
       "plumbers"
     ],
     "tier": "free",
+    "city": "Eagle Mountain",
     "website": "https://pulseservicesutah.com"
   }
 ]

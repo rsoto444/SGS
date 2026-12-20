@@ -16,9 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const l = listingBySlug(slug);
   if (!l) return {};
   const cat = categoryNames(l)[0]?.name ?? "Local business";
+  const city = l.city ?? site.city;
   return {
-    title: `${l.name} | ${cat} in Provo, UT`,
-    description: l.description?.slice(0, 155) ?? `${l.name} is a ${cat.toLowerCase()} in Provo, Utah. See contact details and hours.`,
+    title: `${l.name} | ${cat} in ${city}, ${site.state}`,
+    description: l.description?.slice(0, 155) ?? `${l.name} is a ${cat.toLowerCase()} in ${city}, Utah. See contact details and hours.`,
     alternates: { canonical: `/business/${slug}` },
   };
 }
@@ -45,7 +46,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           ...(l.description && { description: l.description }),
           ...(l.phone && { telephone: l.phone }),
           ...(l.website && { sameAs: [l.website] }),
-          ...(l.address && { address: { "@type": "PostalAddress", streetAddress: l.address, addressLocality: site.city, addressRegion: site.state } }),
+          ...((l.address || l.city) && { address: { "@type": "PostalAddress", ...(l.address && { streetAddress: l.address }), addressLocality: l.city ?? site.city, addressRegion: site.state } }),
           ...(l.hours && { openingHours: l.hours }),
         }}
       />
@@ -62,6 +63,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         <h1 style={{ marginTop: 8 }}>{l.name}</h1>
         <div className="sl-meta" style={{ marginTop: 10 }}>
           {cats.map((c) => <Link key={c.slug} href={`/category/${c.slug}`}>{c.name}</Link>)}
+          {l.city && <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><MapPin size={14} />{l.city}, {site.state}</span>}
         </div>
       </div>
 

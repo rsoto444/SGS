@@ -12,6 +12,8 @@ export type Listing = {
   communityMember?: boolean;
   // Set to true ONLY where the owner said yes to receiving customer requests. Off (absent) hides the call-back form.
   acceptsRequests?: boolean;
+  // City the business is in (for example "Lehi"). Absent means the site's own city, Provo.
+  city?: string;
   description?: string;
   phone?: string;
   email?: string;

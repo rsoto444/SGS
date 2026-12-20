@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
+import { site } from "@/lib/site.config";
 import { categoryNames, type Listing } from "@/lib/directory";
 
 export default function ListingCard({ l }: { l: Listing }) {
@@ -16,7 +17,7 @@ export default function ListingCard({ l }: { l: Listing }) {
       {cats.length > 0 && <span className="sl-meta">{cats.map((c) => c.name).join(" · ")}</span>}
       {l.description && <p>{l.description.length > 140 ? l.description.slice(0, 137) + "..." : l.description}</p>}
       <div className="sl-meta">
-        {l.address && <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><MapPin size={14} />{l.address}</span>}
+        {(l.address || l.city) && <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><MapPin size={14} />{l.address ?? `${l.city}, ${site.state}`}</span>}
         {l.phone && <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><Phone size={14} />{l.phone}</span>}
       </div>
     </Link>
