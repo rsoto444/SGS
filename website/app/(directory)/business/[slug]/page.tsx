@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const city = l.city ?? site.city;
   return {
     title: `${l.name} | ${cat} in ${city}, ${site.state}`,
-    description: l.description?.slice(0, 155) ?? `${l.name} is listed under ${cat} in ${city}, Utah. See contact details and hours.`,
+    description: l.description?.slice(0, 155) ?? `${l.name} is listed under ${cat} in ${city}, Utah. See contact details.`,
     alternates: { canonical: `/business/${slug}` },
   };
 }
