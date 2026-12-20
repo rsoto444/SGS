@@ -4,6 +4,10 @@
 export type Category = { slug: string; name: string; blurb: string; group: string };
 export type Group = { slug: string; name: string; icon: string; categories: Category[] };
 
+// Lowercase a category name for use inside a sentence, keeping acronyms (HVAC, IT, SEO, STEM) in capitals.
+export const lowerName = (s: string) =>
+  s.split(" ").map((w) => (/^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase())).join(" ");
+
 const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

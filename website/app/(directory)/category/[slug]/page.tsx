@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { site } from "@/lib/site.config";
-import { categories, categoryBySlug, groupBySlug } from "@/lib/categories";
+import { categories, categoryBySlug, groupBySlug, lowerName } from "@/lib/categories";
 import { listingsInCategory, isIndexable } from "@/lib/directory";
 import ListingCard from "@/components/ListingCard";
 import LeadForm from "@/components/LeadForm";
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${c.name} in Provo, UT`,
     description: n > 0
-      ? `Find ${c.name.toLowerCase()} in Provo, Utah. ${n} local ${n === 1 ? "listing" : "listings"} with contact details. ${c.blurb}`
-      : `${c.blurb} Browse ${c.name.toLowerCase()} in Provo, Utah, or get matched with a local pro.`,
+      ? `Find ${lowerName(c.name)} in Provo, Utah. ${n} local ${n === 1 ? "listing" : "listings"} with contact details. ${c.blurb}`
+      : `${c.blurb} Browse ${lowerName(c.name)} in Provo, Utah, or get matched with a local pro.`,
     alternates: { canonical: `/category/${slug}` },
     robots: isIndexable(slug) ? undefined : { index: false, follow: true },
   };
@@ -76,8 +76,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             </div>
           ) : (
             <div className="sl-empty">
-              <h3>No {c.name.toLowerCase()} listed yet</h3>
-              <p style={{ marginBottom: 20 }}>Run a {c.name.toLowerCase().replace(/s$/, "")} business in Provo? Be the first one here, free.</p>
+              <h3>No {lowerName(c.name)} listed yet</h3>
+              <p style={{ marginBottom: 20 }}>Run a business in this category in Provo? Be the first one here, free.</p>
               <Link href="/add-business" className="sl-btn sl-btn-primary">Add your business</Link>
             </div>
           )}
@@ -90,7 +90,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         </div>
         <aside className="sl-aside">
           <div className="sl-panel">
-            <h2 style={{ fontSize: 22, marginBottom: 6 }}>Need {c.name.toLowerCase()}?</h2>
+            <h2 style={{ fontSize: 22, marginBottom: 6 }}>Need {lowerName(c.name)}?</h2>
             <p style={{ font: "var(--type-body-sm)", marginBottom: 16 }}>Tell us what you need and we will pass your request to a local business.</p>
             <LeadForm type="lead-referral" categorySlug={slug} button="Get matched" />
           </div>
