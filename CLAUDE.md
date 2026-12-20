@@ -166,3 +166,9 @@ This is the free version of the SEO Blueprint, frozen at the video. The living v
 - **Contact shown on site:** (385) 398-9367 (the Shop Local Provo line, answered by an AI assistant that takes messages; shown on the Contact page, footer and get-matched page with a note that calls may be recorded) and contact@provoseopros.com. (801) 372-2776 is the Provo SEO Pros agency line and is no longer shown on the site. No street address shown, by choice.
 - **Open questions:** first listings to seed. Domain: bare shoplocalprovo.com is primary, www redirects to it.
 - **Thin category rule:** a category with fewer than 3 listings is noindexed and left out of the sitemap (`minListingsToIndex` in `lib/site.config.ts`).
+
+## About Claude Duet
+
+Claude Duet is Anthropic's proactive assistant app, and Rich uses it as his AI chief of staff for Soto Growth Systems and Provo SEO Pros. It is Claude, but instead of Rich bringing it one task per chat, it runs one ongoing conversation with him, sends a morning brief and check-ins, and works through tasks in the background on its own computer in the cloud, even after he closes the app. It keeps a shared Tasks page where Rich can see and steer what it is working on, and it has his connected apps (Gmail, Google Calendar, Drive, WhatsApp, LinkedIn via Kondo, GoHighLevel, Fireflies, Notion and others). It can also message his Claude Code sessions and use Chrome on his computer.
+
+When Rich asks for "a prompt for Claude Duet," he means instructions he will paste into Claude Duet as a message or as a scheduled task. Write it as plain instructions to Claude: what to do, which of his apps or sites to use, what to check, what to report back to him, and when to stop and ask him. Never ask him what Claude Duet is.
