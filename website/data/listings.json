@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "slug": "utlyze",
+    "name": "Utlyze",
+    "categories": [
+      "it-services"
+    ],
+    "tier": "free",
+    "website": "https://www.utlyze.com"
+  },
+  {
+    "slug": "golf-to-go-events",
+    "name": "Golf to Go Events",
+    "categories": [
+      "party-rentals"
+    ],
+    "tier": "free",
+    "website": "https://www.golftogoevents.com"
+  },
+  {
+    "slug": "katinov-photography-and-videography",
+    "name": "Katinov Photography & Videography",
+    "categories": [
+      "photographers"
+    ],
+    "tier": "free",
+    "communityMember": true
+  },
+  {
+    "slug": "pulse-plumbing-services",
+    "name": "Pulse Plumbing Services",
+    "categories": [
+      "plumbers"
+    ],
+    "tier": "free",
+    "website": "https://pulseservicesutah.com"
+  }
+]
