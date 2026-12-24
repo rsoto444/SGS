@@ -41,5 +41,16 @@
     "tier": "free",
     "city": "Eagle Mountain",
     "website": "https://pulseservicesutah.com"
+  },
+  {
+    "slug": "three-little-seeds",
+    "name": "Three Little Seeds",
+    "categories": [
+      "wedding-shops-and-bridal"
+    ],
+    "tier": "free",
+    "city": "Payson",
+    "website": "https://utahboda.com/venues/three-little-seeds",
+    "description": "Three Little Seeds makes personalized Rocky Mountain Wildflower Mix seed packet favors for Utah weddings, showers, and memorials, printed with names and the event date. $1.50/packet (50–99), $1.25 (100–249), $1.10 (250–499), $0.95 (500+). 50-packet minimum, Utah only, free delivery in Utah County."
   }
 ]
