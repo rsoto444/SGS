@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import ConversionEvent from "@/components/ConversionEvent";
 
 // NEVER indexed: it would wreck the conversion count. Excluded from the sitemap.
 export const metadata: Metadata = {
@@ -19,7 +20,8 @@ export default function ThankYou() {
         <Link href="/categories" className="sl-btn sl-btn-primary">Browse categories</Link>
         <Link href="/" className="sl-btn sl-btn-ghost">Back to home</Link>
       </div>
-      {/* CONVERSION TRACKING FIRES HERE (GA4 / Google Ads / pixels), on page load. Added by /tracking. */}
+      {/* GA4 conversion events fire here via <ConversionEvent /> when the URL has ?form=<type>. */}
+      <ConversionEvent />
     </div>
   );
 }

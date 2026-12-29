@@ -95,5 +95,11 @@ export async function POST(request: Request) {
   if (!res.ok) {
     return NextResponse.json({ ok: false, error: `Webhook responded ${res.status}` }, { status: 502 });
   }
-  return NextResponse.redirect(new URL(done, request.url), 303);
+  // Tell the thank-you page which form succeeded, so GA4 can count real
+  // submissions only. Spam and dropped submissions redirect to the plain URL above.
+  const ok = new URL(done, request.url);
+  if (["new-listing", "contact", "newsletter", "lead-referral", "business-inquiry"].includes(type)) {
+    ok.searchParams.set("form", type);
+  }
+  return NextResponse.redirect(ok, 303);
 }
