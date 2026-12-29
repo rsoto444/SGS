@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import ConversionEvent from "@/components/ConversionEvent";
 
 // NEVER indexed. Excluded from the sitemap and blocked in robots.
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function NewsletterThankYou() {
         <Link href="/add-business" className="sl-btn sl-btn-primary">Add your business - free</Link>
         <Link href="/" className="sl-btn sl-btn-ghost">Back to home</Link>
       </div>
+      <ConversionEvent />
     </div>
   );
 }
